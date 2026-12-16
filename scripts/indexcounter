@@ -1,0 +1,11 @@
+#!/bin/bash
+myname=${0##*/}
+basedir=$(dirname "$0")
+jar="$basedir/IndexCounter.jar"
+if [[ -r "$jar" ]]
+then
+    java -jar "$jar" "$@"
+else
+    echo "$myname: missing jar file $jar"
+    exit 1
+fi

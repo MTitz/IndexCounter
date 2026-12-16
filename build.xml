@@ -1,0 +1,47 @@
+<project name="IndexCounter" default="dist" basedir=".">
+  <description>
+    Addon for MakeIndex to add a counter for multiple index entries at same page
+  </description>
+  <!-- set global properties for this build -->
+  <property name="src" location="src"/>
+  <property name="build" location="build"/>
+  <property name="dist" location="dist"/>
+
+  <target name="init">
+    <!-- Create the time stamp -->
+    <tstamp/>
+    <!-- Create the build directory structure used by compile -->
+    <mkdir dir="${build}"/>
+  </target>
+
+  <target name="compile" depends="init"
+        description="compile the source">
+    <!-- Compile the Java code from ${src} into ${build} -->
+    <javac includeantruntime="false" srcdir="${src}" destdir="${build}"/>
+  </target>
+
+  <target name="dist" depends="compile"
+        description="generate the distribution">
+    <!-- Create the distribution directory -->
+    <mkdir dir="${dist}"/>
+
+    <!-- Put everything in ${build} into the IndexCounter-${DSTAMP}.jar file -->
+    <jar destfile="${dist}/IndexCounter-${DSTAMP}.jar">
+        <fileset dir="${build}"/>
+        <manifest>
+            <attribute name="Main-Class" value="IndexCounter"/>
+            <attribute name="Permissions" value="sandbox"/>
+            <attribute name="Codebase" value="src"/>
+            <attribute name="Built-By" value="${user.name}"/>
+            <attribute name="Implementation-Title" value="IndexCounter"/>
+        </manifest>
+    </jar>
+  </target>
+
+  <target name="clean"
+        description="clean up">
+    <!-- Delete the ${build} and ${dist} directory trees -->
+    <delete dir="${build}"/>
+    <delete dir="${dist}"/>
+  </target>
+</project>
