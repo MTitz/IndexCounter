@@ -231,6 +231,7 @@ public class IndexCounter {
         for (int i = 0; i < args.length; ++i) {
             if (args[i].equals("-h") || args[i].equals("--help")) {
                 showHelp();
+                System.exit(0);
             } else if (args[i].equals("-s") || args[i].equals("--silent")) {
                 silent = true;
             } else if (args[i].equals("-v") || args[i].equals("--verbose")) {
