@@ -12,6 +12,8 @@ import java.util.Map;
 import java.util.TreeMap;
 
 public class IndexCounter {
+    private static int maxLength = 45;
+
     private static boolean verbose = false;
     private static boolean silent  = false;
 
@@ -21,6 +23,7 @@ public class IndexCounter {
     {
         System.out.println("IndexCounter --help shows this information.");
         System.out.println("IndexCounter [OPTIONS...] file");
+        System.out.println(" -m [number]        sets maximum length of page numbers part in a line, default " + maxLength);
         System.out.println(" -s    --silent     gives no progress output");
         System.out.println(" -v    --verbose    gives additional output");
     }
@@ -126,7 +129,6 @@ public class IndexCounter {
                                        String indexEntry,
                                        List<String> pageNumbers) throws IOException
     {
-        final int maxLength = 45;  /* to be changed to variable */
         int currentLineLength = 0; /* line length only for index entry section */
         boolean alreadyHasEntry = false;
         for (String page : pageNumbers) {
@@ -228,17 +230,33 @@ public class IndexCounter {
     }
 
     public static void main(String args[]) {
+        final String ARG_MISSING = "Not enough arguments.";
+        final String NUMBER_FORMAT = "Number format error.";
+        final String MISSING_ARGUMENT = "Missing file argument.";
+
         for (int i = 0; i < args.length; ++i) {
             if (args[i].equals("-h") || args[i].equals("--help")) {
                 showHelp();
                 System.exit(0);
+            } else if (args[i].equals("-m")) {
+                if (i > args.length-3) {
+                    System.err.println(ARG_MISSING);
+                    System.exit(2);
+                }
+                try {
+                    maxLength = Integer.parseInt(args[++i]);
+                }
+                catch (NumberFormatException e) {
+                    System.err.println(NUMBER_FORMAT);
+                    System.exit(2);
+                }
             } else if (args[i].equals("-s") || args[i].equals("--silent")) {
                 silent = true;
             } else if (args[i].equals("-v") || args[i].equals("--verbose")) {
                 verbose = true;
             } else {
                 String basename = args[i];
-                if (basename.endsWith(".idx")) {
+                if (basename.endsWith(".idx") || basename.endsWith(".ind")) {
                     basename = basename.substring(0, basename.length() - 4);
                 }
                 boolean allOK = readIdxFile(basename + ".idx");
@@ -248,7 +266,7 @@ public class IndexCounter {
                 System.exit(allOK ? 0 : 1);
             }
         }
-        System.err.println("Missing file argument.");
+        System.err.println(MISSING_ARGUMENT);
         System.exit(2);
     }
 }
