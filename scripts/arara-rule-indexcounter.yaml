@@ -1,0 +1,29 @@
+!config
+# Arara, the cool TeX automation tool
+# Copyright (c) 2023, Island of TeX
+# All rights reserved.
+#
+# This rule is an add-on to arara.
+identifier: indexcounter
+name: IndexCounter
+authors:
+- Martin Titz
+commands:
+- name: The IndexCounter add-on
+  command: >
+    @{
+        return getCommand('indexcounter', maxlength, options, getBasename(reference.fileName));
+    }
+arguments:
+- identifier: maxlength
+  flag: "@{ [ '-m', parameters.maxlength ] }"
+- identifier: options
+  flag: >
+    @{
+        if (isList(parameters.options)) {
+            return parameters.options;
+        }
+        else {
+            throwError('I was expecting a list of options.');
+        }
+    }
