@@ -4,7 +4,7 @@ basedir=$(dirname "$0")
 jar="$basedir/IndexCounter.jar"
 if [[ -r "$jar" ]]
 then
-    java -jar "$jar" "$@"
+    exec java -jar "$jar" "$@"
 else
     echo "$myname: missing jar file $jar"
     exit 1
