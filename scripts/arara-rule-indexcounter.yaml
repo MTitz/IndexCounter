@@ -12,7 +12,11 @@ commands:
 - name: The IndexCounter add-on
   command: >
     @{
-        return getCommand('indexcounter', maxlength, options, getBasename(reference.fileName));
+        prefix = [];
+        if (isWindows()) {
+            prefix = [ 'cmd', '/c' ];
+        }
+        return getCommand(prefix, 'indexcounter', maxlength, options, getBasename(reference.fileName));
     }
 arguments:
 - identifier: maxlength
